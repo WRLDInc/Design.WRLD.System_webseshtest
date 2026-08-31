@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WRLD.Tech Design System</title>
+<meta name="description" content="The interactive, embeddable WRLD.Tech design system — tokens, type, logos, components, and templates, live and ready to use.">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/logos/favicons/favicon-32x32.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/logos/favicons/favicon-180x180.png">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#top" aria-label="WRLD.Tech Design System, back to top">
+      <img class="brand-mark mark-black" src="/assets/logos/svg/wrld-mark-black.svg" alt="">
+      <img class="brand-mark mark-white" src="/assets/logos/svg/wrld-mark-white.svg" alt="">
+      <span class="brand-text">
+        <span class="brand-word">WRLD</span>
+        <span class="brand-sub">Design system</span>
+      </span>
+    </a>
+
+    <div class="top-search">
+      <input id="search" type="search" placeholder="Search the system…" aria-label="Search components, colors, and tokens">
+    </div>
+
+    <div class="top-actions">
+      <a class="ghost-link" href="/wrld-design-system-standalone.html" download>Download bundle</a>
+      <a class="ghost-link" href="https://github.com/WRLDInc/DesignSystem" target="_blank" rel="noopener">Source repo</a>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle light and dark theme">
+        <span class="theme-toggle-dot" aria-hidden="true"></span>
+        <span id="theme-toggle-label">Auto</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="shell" id="top">
+  <aside class="sidenav" id="sidenav" aria-label="Design system sections">
+    <div class="sidenav-inner">
+      <p class="sidenav-eyebrow">Sections</p>
+      <nav id="sidenav-list"></nav>
+    </div>
+  </aside>
+
+  <main class="content">
+    <section class="hero">
+      <p class="eyebrow">WRLD Inc. &middot; DBA WRLD Tech Co.</p>
+      <h1>The WRLD.Tech design system</h1>
+      <p class="hero-lede">Modern minimalist. Dark/light monochromatic. Accents are interactive, never decorative. Every token, type scale, logo lockup, component, and template below is live — click <strong>Use</strong> on anything to get an implementation-ready prompt wired to the real files.</p>
+      <p class="hero-meta">Source of truth: <code>github.com/WRLDInc/DesignSystem</code> &middot; Maintainer: Ridgeway Lawrence</p>
+    </section>
+
+    <div id="sections"></div>
+  </main>
+</div>
+
+<footer class="site-footer">
+  <div class="site-footer-inner">
+    <img class="footer-mark mark-black" src="/assets/logos/svg/wrld-lockup-black.svg" alt="WRLD">
+    <img class="footer-mark mark-white" src="/assets/logos/svg/wrld-lockup-white.svg" alt="WRLD">
+    <p>WRLD Inc. (DBA WRLD Tech Co.) &middot; EIN 84-5122446 &middot; DUNS 03-999-5454</p>
+    <p class="footer-links">
+      <a href="/DESIGN_SYSTEM.md">Brand brief</a>
+      <a href="/SKILL.md">Skill manifest</a>
+      <a href="/_ds_manifest.json">Raw manifest</a>
+    </p>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-head">
+      <div>
+        <p class="modal-eyebrow" id="modal-group"></p>
+        <h2 id="modal-title"></h2>
+        <p class="modal-subtitle" id="modal-subtitle"></p>
+      </div>
+      <button class="modal-close" id="modal-close" type="button" aria-label="Close">&times;</button>
+    </div>
+
+    <div class="modal-body">
+      <div class="modal-col">
+        <p class="modal-label">Implementation prompt — copy this into your coding agent</p>
+        <textarea id="modal-prompt" class="modal-prompt" readonly rows="16"></textarea>
+        <button class="btn btn-primary" id="modal-copy" type="button">Copy prompt</button>
+      </div>
+      <div class="modal-col modal-col-narrow">
+        <p class="modal-label">Files this prompt points to</p>
+        <ul class="modal-files" id="modal-files"></ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

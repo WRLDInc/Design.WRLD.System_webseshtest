@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Pitch deck" description="Eleven-slide WRLD pitch deck: dark section moments, light content slides, one typographic system." -->
+<helmet><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap"><script src="./ds-base.js"></script></helmet>
+<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
+
+<section data-label="Title" data-screen-label="01" style="width:1920px;height:1080px;background:#0a0a0a;color:#fafafa;padding:120px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between">
+<x-import component-from-global-scope="WRLDTechDesignSystemRemix_6276ea.Lockup" sub="TECH" theme="light" size="{{ lockupSize }}" hint-size="300px,60px"></x-import>
+<div style="display:flex;flex-direction:column;gap:40px">
+<h1 style="margin:0;color:#fafafa;font-family:'Montserrat',sans-serif;font-weight:700;font-size:132px;line-height:0.98;letter-spacing:-0.02em;max-width:22ch;text-wrap:pretty">Technology that moves with you.</h1>
+<div style="width:180px;height:6px;background:#007fee"></div>
+<p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:36px;line-height:1.45;color:#a1a1aa;max-width:46ch;text-wrap:pretty">One partner for infrastructure, hosting, design, and AI — so your team can stop coordinating vendors and start shipping.</p>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;font-family:'Ubuntu Mono',monospace;font-size:26px;color:#71717a">
+<span>Series A · Confidential</span>
+<span>wrld.tech</span>
+</div>
+</section>
+
+<sc-if value="{{ showAgenda }}" hint-placeholder-val="{{ true }}">
+<section data-label="Agenda" data-screen-label="02" style="width:1920px;height:1080px;background:#ffffff;color:#0a0a0a;padding:120px;box-sizing:border-box;display:flex;flex-direction:column;gap:64px">
+<div style="font-family:'Montserrat',sans-serif;font-weight:500;font-size:24px;letter-spacing:0.18em;text-transform:uppercase;color:#71717a">Agenda</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:0 120px;flex:1;align-content:start">
+<div style="display:flex;gap:32px;align-items:baseline;padding:32px 0;border-bottom:1px solid #e4e4e7"><span style="font-family:'Ubuntu Mono',monospace;font-size:26px;color:#007fee">01</span><span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:42px">The problem</span></div>
+<div style="display:flex;gap:32px;align-items:baseline;padding:32px 0;border-bottom:1px solid #e4e4e7"><span style="font-family:'Ubuntu Mono',monospace;font-size:26px;color:#007fee">04</span><span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:42px">Traction</span></div>
+<div style="display:flex;gap:32px;align-items:baseline;padding:32px 0;border-bottom:1px solid #e4e4e7"><span style="font-family:'Ubuntu Mono',monospace;font-size:26px;color:#007fee">02</span><span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:42px">What we built</span></div>
+<div style="display:flex;gap:32px;align-items:baseline;padding:32px 0;border-bottom:1px solid #e4e4e7"><span style="font-family:'Ubuntu Mono',monospace;font-size:26px;color:#007fee">05</span><span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:42px">Market &amp; model</span></div>
+<div style="display:flex;gap:32px;align-items:baseline;padding:32px 0;border-bottom:1px solid #e4e4e7"><span style="font-family:'Ubuntu Mono',monospace;font-size:26px;color:#007fee">03</span><span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:42px">How it works</span></div>
+<div style="display:flex;gap:32px;align-items:baseline;padding:32px 0;border-bottom:1px solid #e4e4e7"><span style="font-family:'Ubuntu Mono',monospace;font-size:26px;color:#007fee">06</span><span style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:42px">The ask</span></div>
+</div>
+</section>
+</sc-if>
+
+<section data-label="Problem" data-screen-label="03" style="width:1920px;height:1080px;background:#ffffff;color:#0a0a0a;padding:120px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px">
+<div style="font-family:'Montserrat',sans-serif;font-weight:500;font-size:24px;letter-spacing:0.18em;text-transform:uppercase;color:#71717a">01 · The problem</div>
+<h2 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:700;font-size:96px;line-height:1.02;letter-spacing:-0.015em;max-width:20ch;text-wrap:pretty">Growing teams inherit six vendors and no owner.</h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:64px;margin-top:auto">
+<div style="display:flex;flex-direction:column;gap:20px;border-top:3px solid #0a0a0a;padding-top:32px"><h3 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:600;font-size:38px">Nobody owns the outage</h3><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:30px;line-height:1.5;color:#52525b;text-wrap:pretty">Hosting blames the network. The network blames the app. The clock keeps running.</p></div>
+<div style="display:flex;flex-direction:column;gap:20px;border-top:3px solid #0a0a0a;padding-top:32px"><h3 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:600;font-size:38px">Spend is invisible</h3><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:30px;line-height:1.5;color:#52525b;text-wrap:pretty">Six invoices, six renewal dates, no single view of what infrastructure actually costs.</p></div>
+<div style="display:flex;flex-direction:column;gap:20px;border-top:3px solid #0a0a0a;padding-top:32px"><h3 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:600;font-size:38px">Roadmaps stall</h3><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:30px;line-height:1.5;color:#52525b;text-wrap:pretty">Senior engineers spend their week coordinating suppliers instead of building product.</p></div>
+</div>
+</section>
+
+<section data-label="Why now" data-screen-label="04" style="width:1920px;height:1080px;background:#0a0a0a;color:#fafafa;padding:120px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:48px">
+<div style="font-family:'Montserrat',sans-serif;font-weight:500;font-size:24px;letter-spacing:0.18em;text-transform:uppercase;color:#a1a1aa">Why now</div>
+<p style="margin:0;color:#fafafa;font-family:'Montserrat',sans-serif;font-weight:700;font-size:104px;line-height:1.08;letter-spacing:-0.015em;max-width:24ch;text-wrap:pretty">AI moved infrastructure decisions from the back office to the board.</p>
+<p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:34px;line-height:1.5;color:#a1a1aa;max-width:56ch;text-wrap:pretty">Every company now has an AI roadmap and no clear owner for the compute, data, and security it depends on. That gap is our market.</p>
+</section>
+
+<section data-label="Solution" data-screen-label="05" style="width:1920px;height:1080px;background:#ffffff;color:#0a0a0a;padding:120px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px">
+<div style="font-family:'Montserrat',sans-serif;font-weight:500;font-size:24px;letter-spacing:0.18em;text-transform:uppercase;color:#71717a">02 · What we built</div>
+<h2 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:700;font-size:96px;line-height:1.02;letter-spacing:-0.015em;max-width:20ch">One roof. One invoice. One team.</h2>
+<div style="display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:auto">
+<div style="border:1px solid #e4e4e7;border-radius:8px;padding:36px 40px;display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:600;font-size:38px">Managed infrastructure</h3><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:30px;line-height:1.5;color:#52525b">Hosting, networking, and hardware with 24/7 monitoring and a named engineer.</p></div>
+<div style="border:1px solid #e4e4e7;border-radius:8px;padding:36px 40px;display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:600;font-size:38px">Applied AI</h3><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:30px;line-height:1.5;color:#52525b">Agents and automation built on your data, deployed in your environment.</p></div>
+<div style="border:1px solid #e4e4e7;border-radius:8px;padding:36px 40px;display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:600;font-size:38px">Design &amp; build</h3><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:30px;line-height:1.5;color:#52525b">Product design and development from the same team that runs the platform.</p></div>
+<div style="border:1px solid #e4e4e7;border-radius:8px;padding:36px 40px;display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:600;font-size:38px">Support that answers</h3><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:30px;line-height:1.5;color:#52525b">Guaranteed response SLAs, plain-language reporting, real humans on the line.</p></div>
+</div>
+</section>
+
+<section data-label="How it works" data-screen-label="06" style="width:1920px;height:1080px;background:#ffffff;color:#0a0a0a;padding:120px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px">
+<div style="font-family:'Montserrat',sans-serif;font-weight:500;font-size:24px;letter-spacing:0.18em;text-transform:uppercase;color:#71717a">03 · How it works</div>
+<h2 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:700;font-size:96px;line-height:1.02;letter-spacing:-0.015em;max-width:18ch">Thirty days to a system you can see.</h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:auto">
+<div style="display:flex;flex-direction:column;gap:24px"><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:88px;line-height:1;color:#007fee">01</span><h3 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:600;font-size:40px">Audit</h3><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:30px;line-height:1.5;color:#52525b">We map every system, contract, and renewal date you own — and what each one actually costs.</p></div>
+<div style="display:flex;flex-direction:column;gap:24px"><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:88px;line-height:1;color:#007fee">02</span><h3 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:600;font-size:40px">Consolidate</h3><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:30px;line-height:1.5;color:#52525b">We migrate what should move, retire what shouldn't exist, and take ownership of the rest.</p></div>
+<div style="display:flex;flex-direction:column;gap:24px"><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:88px;line-height:1;color:#007fee">03</span><h3 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:600;font-size:40px">Operate</h3><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:30px;line-height:1.5;color:#52525b">Monitoring, monthly reporting, and a roadmap review every quarter. One number to call.</p></div>
+</div>
+</section>
+
+<section data-label="Traction" data-screen-label="07" style="width:1920px;height:1080px;background:#0a0a0a;color:#fafafa;padding:120px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px">
+<div style="font-family:'Montserrat',sans-serif;font-weight:500;font-size:24px;letter-spacing:0.18em;text-transform:uppercase;color:#a1a1aa">04 · Traction</div>
+<h2 style="margin:0;color:#fafafa;font-family:'Montserrat',sans-serif;font-weight:700;font-size:96px;line-height:1.02;letter-spacing:-0.015em;max-width:18ch">Compounding, not campaign-driven.</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:32px;margin-top:auto">
+<div style="border-top:3px solid #007fee;padding-top:32px;display:flex;flex-direction:column;gap:12px"><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:92px;line-height:1">$4.2M</span><span style="font-family:'Ubuntu',sans-serif;font-size:28px;color:#a1a1aa">ARR, up 3.1× YoY</span></div>
+<div style="border-top:3px solid #007fee;padding-top:32px;display:flex;flex-direction:column;gap:12px"><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:92px;line-height:1">128</span><span style="font-family:'Ubuntu',sans-serif;font-size:28px;color:#a1a1aa">Managed clients</span></div>
+<div style="border-top:3px solid #007fee;padding-top:32px;display:flex;flex-direction:column;gap:12px"><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:92px;line-height:1">97%</span><span style="font-family:'Ubuntu',sans-serif;font-size:28px;color:#a1a1aa">Net revenue retention</span></div>
+<div style="border-top:3px solid #007fee;padding-top:32px;display:flex;flex-direction:column;gap:12px"><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:92px;line-height:1">11 min</span><span style="font-family:'Ubuntu',sans-serif;font-size:28px;color:#a1a1aa">Median first response</span></div>
+</div>
+</section>
+
+<section data-label="Market" data-screen-label="08" style="width:1920px;height:1080px;background:#ffffff;color:#0a0a0a;padding:120px;box-sizing:border-box;display:grid;grid-template-columns:1.1fr 1fr;gap:120px;align-items:center">
+<div style="display:flex;flex-direction:column;gap:40px">
+<div style="font-family:'Montserrat',sans-serif;font-weight:500;font-size:24px;letter-spacing:0.18em;text-transform:uppercase;color:#71717a">05 · Market</div>
+<h2 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:700;font-size:88px;line-height:1.04;letter-spacing:-0.015em">Mid-market IT is a $180B line item nobody has consolidated.</h2>
+<p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:32px;line-height:1.5;color:#52525b;text-wrap:pretty">We win where companies are too large for a freelancer and too small to be interesting to a global integrator.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:0">
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:36px 0;border-bottom:1px solid #e4e4e7"><span style="font-family:'Ubuntu',sans-serif;font-size:32px;color:#52525b">TAM · US mid-market IT services</span><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:52px">$180B</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:36px 0;border-bottom:1px solid #e4e4e7"><span style="font-family:'Ubuntu',sans-serif;font-size:32px;color:#52525b">SAM · Our regions &amp; verticals</span><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:52px">$12B</span></div>
+<div style="display:flex;justify-content:space-between;align-items:baseline;padding:36px 0;border-bottom:3px solid #007fee"><span style="font-family:'Ubuntu',sans-serif;font-size:32px;color:#52525b">SOM · Three-year plan</span><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:52px">$140M</span></div>
+</div>
+</section>
+
+<section data-label="Model" data-screen-label="09" style="width:1920px;height:1080px;background:#ffffff;color:#0a0a0a;padding:120px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px">
+<div style="font-family:'Montserrat',sans-serif;font-weight:500;font-size:24px;letter-spacing:0.18em;text-transform:uppercase;color:#71717a">05 · Model</div>
+<h2 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:700;font-size:96px;line-height:1.02;letter-spacing:-0.015em;max-width:18ch">Recurring by default, project revenue on top.</h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:auto">
+<div style="border:1px solid #e4e4e7;border-radius:8px;padding:48px;display:flex;flex-direction:column;gap:20px"><span style="font-family:'Ubuntu Mono',monospace;font-size:26px;color:#71717a">FOUNDATION</span><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:64px;line-height:1">$4K<span style="font-size:32px;color:#71717a">/mo</span></span><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:28px;line-height:1.5;color:#52525b">Monitoring, patching, helpdesk, quarterly review.</p></div>
+<div style="border:2px solid #0a0a0a;border-radius:8px;padding:48px;display:flex;flex-direction:column;gap:20px"><span style="font-family:'Ubuntu Mono',monospace;font-size:26px;color:#007fee">PARTNER · MOST COMMON</span><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:64px;line-height:1">$12K<span style="font-size:32px;color:#71717a">/mo</span></span><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:28px;line-height:1.5;color:#52525b">Everything in Foundation, plus hosting, security, and a named engineer.</p></div>
+<div style="border:1px solid #e4e4e7;border-radius:8px;padding:48px;display:flex;flex-direction:column;gap:20px"><span style="font-family:'Ubuntu Mono',monospace;font-size:26px;color:#71717a">ENTERPRISE</span><span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:64px;line-height:1">Custom</span><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:28px;line-height:1.5;color:#52525b">Dedicated pod, AI delivery, and multi-site infrastructure ownership.</p></div>
+</div>
+</section>
+
+<sc-if value="{{ showTeam }}" hint-placeholder-val="{{ true }}">
+<section data-label="Team" data-screen-label="10" style="width:1920px;height:1080px;background:#ffffff;color:#0a0a0a;padding:120px;box-sizing:border-box;display:flex;flex-direction:column;gap:56px">
+<div style="font-family:'Montserrat',sans-serif;font-weight:500;font-size:24px;letter-spacing:0.18em;text-transform:uppercase;color:#71717a">Team</div>
+<h2 style="margin:0;color:#0a0a0a;font-family:'Montserrat',sans-serif;font-weight:700;font-size:96px;line-height:1.02;letter-spacing:-0.015em;max-width:18ch">Operators who have run this before.</h2>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:auto">
+<div style="display:flex;flex-direction:column;gap:20px"><div style="aspect-ratio:4/3;background:#f4f4f5;border:1px solid #e4e4e7;border-radius:8px;display:grid;place-items:center;font-family:'Ubuntu Mono',monospace;font-size:24px;color:#71717a">Portrait</div><div><div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:36px">Name Surname</div><div style="font-family:'Ubuntu',sans-serif;font-size:28px;color:#52525b">Founder &amp; CEO</div></div></div>
+<div style="display:flex;flex-direction:column;gap:20px"><div style="aspect-ratio:4/3;background:#f4f4f5;border:1px solid #e4e4e7;border-radius:8px;display:grid;place-items:center;font-family:'Ubuntu Mono',monospace;font-size:24px;color:#71717a">Portrait</div><div><div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:36px">Name Surname</div><div style="font-family:'Ubuntu',sans-serif;font-size:28px;color:#52525b">CTO</div></div></div>
+<div style="display:flex;flex-direction:column;gap:20px"><div style="aspect-ratio:4/3;background:#f4f4f5;border:1px solid #e4e4e7;border-radius:8px;display:grid;place-items:center;font-family:'Ubuntu Mono',monospace;font-size:24px;color:#71717a">Portrait</div><div><div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:36px">Name Surname</div><div style="font-family:'Ubuntu',sans-serif;font-size:28px;color:#52525b">VP Operations</div></div></div>
+<div style="display:flex;flex-direction:column;gap:20px"><div style="aspect-ratio:4/3;background:#f4f4f5;border:1px solid #e4e4e7;border-radius:8px;display:grid;place-items:center;font-family:'Ubuntu Mono',monospace;font-size:24px;color:#71717a">Portrait</div><div><div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:36px">Name Surname</div><div style="font-family:'Ubuntu',sans-serif;font-size:28px;color:#52525b">Head of AI</div></div></div>
+</div>
+</section>
+</sc-if>
+
+<section data-label="The ask" data-screen-label="11" style="width:1920px;height:1080px;background:#0a0a0a;color:#fafafa;padding:120px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between">
+<div style="font-family:'Montserrat',sans-serif;font-weight:500;font-size:24px;letter-spacing:0.18em;text-transform:uppercase;color:#a1a1aa">06 · The ask</div>
+<div style="display:flex;flex-direction:column;gap:48px">
+<h2 style="margin:0;color:#fafafa;font-family:'Montserrat',sans-serif;font-weight:700;font-size:132px;line-height:0.98;letter-spacing:-0.02em;max-width:16ch">Raising $8M to own the mid-market.</h2>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:64px;max-width:1400px">
+<div style="border-top:3px solid #007fee;padding-top:28px"><div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:38px;margin-bottom:12px">Go-to-market</div><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:28px;line-height:1.5;color:#a1a1aa">Six regional pods across the Sun Belt.</p></div>
+<div style="border-top:3px solid #007fee;padding-top:28px"><div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:38px;margin-bottom:12px">Platform</div><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:28px;line-height:1.5;color:#a1a1aa">Client portal and automated reporting.</p></div>
+<div style="border-top:3px solid #007fee;padding-top:28px"><div style="font-family:'Montserrat',sans-serif;font-weight:600;font-size:38px;margin-bottom:12px">AI delivery</div><p style="margin:0;font-family:'Ubuntu',sans-serif;font-size:28px;line-height:1.5;color:#a1a1aa">Ten engineers on applied deployment.</p></div>
+</div>
+</div>
+<div style="display:flex;justify-content:space-between;align-items:flex-end;font-family:'Ubuntu Mono',monospace;font-size:28px;color:#71717a">
+<span>ridge@wrld.tech</span>
+<span>wrld.tech</span>
+</div>
+</section>
+
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;showAgenda&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Slides&quot;},&quot;showTeam&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Slides&quot;}}">
+class Component extends DCLogic {
+  renderVals() {
+    return {
+      lockupSize: 44,
+      showAgenda: this.props.showAgenda ?? true,
+      showTeam: this.props.showTeam ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>

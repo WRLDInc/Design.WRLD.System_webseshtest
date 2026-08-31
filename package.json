@@ -1,0 +1,13 @@
+{
+  "name": "wrld-design-system",
+  "version": "1.0.0",
+  "private": true,
+  "description": "WRLD.Tech Design System — interactive, embeddable reference on Cloudflare Workers.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

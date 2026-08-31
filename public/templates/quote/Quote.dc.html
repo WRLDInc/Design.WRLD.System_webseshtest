@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<!-- @template name="Quote" description="Good/better/best client quote — three priced tiers, comparison table, and signature block on a printable Letter page." -->
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap">
+<script src="./ds-base.js"></script>
+<script src="./doc-page.js"></script>
+<style>doc-page:not(:defined){visibility:hidden}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}body{margin:0}doc-page p,doc-page h1,doc-page h2,doc-page h3,doc-page ul{margin:0}doc-page ul{padding:0;list-style:none}doc-page table{border-collapse:collapse;width:100%}</style>
+</helmet>
+<x-import component-from-global-scope="doc-page" size="letter" margin="0.55in" hint-size="100%,1100px">
+<div slot="header" style="display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:9px;border-bottom:1px solid #e4e4e7;font-family:Ubuntu,sans-serif">
+<span style="display:flex;align-items:center;gap:9px">
+<img src="../../assets/logos/wrld-mark-black.png" alt="WRLD" style="height:26px;width:26px;object-fit:contain;display:block">
+<span style="display:inline-flex;flex-direction:column;line-height:1">
+<span style="font-family:Montserrat,sans-serif;font-weight:700;font-size:14px;letter-spacing:0.04em;color:#0a0a0a">WRLD</span>
+<span style="font-family:Montserrat,sans-serif;font-weight:500;font-size:6.5px;letter-spacing:0.2em;text-transform:uppercase;color:#52525b;margin-top:3px;white-space:nowrap">Technology Partner</span>
+</span>
+</span>
+<span style="font-family:'Ubuntu Mono',monospace;font-size:9px;color:#71717a;letter-spacing:0.06em">QUOTE · WRLD-2026-0142</span>
+</div>
+<div slot="footer" style="display:flex;justify-content:space-between;gap:16px;padding-top:8px;border-top:1px solid #e4e4e7;font-family:Ubuntu,sans-serif;font-size:8.5px;color:#71717a">
+<span>WRLD Inc. · Dallas, TX · <span style="font-family:'Ubuntu Mono',monospace;color:#52525b">ridge@wrld.tech</span></span>
+<span>Pricing held 30 days from issue.</span>
+</div>
+<div style="font-family:Ubuntu,sans-serif;font-size:11px;line-height:1.6;color:#0a0a0a;padding-top:22px">
+<div style="font-family:Montserrat,sans-serif;font-weight:500;font-size:8.5px;letter-spacing:0.2em;text-transform:uppercase;color:#71717a;margin-bottom:10px">Statement of pricing</div>
+<h1 style="font-family:Montserrat,sans-serif;font-weight:700;font-size:32px;line-height:1.08;letter-spacing:-0.02em;color:#0a0a0a;max-width:20ch;margin-bottom:12px">Managed technology partnership</h1>
+<p style="font-size:12px;line-height:1.65;color:#52525b;max-width:62ch;margin-bottom:24px">Three levels of coverage for the same infrastructure. Every tier includes the monitoring, patching, and response that keep the lights on — the difference is how much of your technology strategy we carry with you.</p>
+<div style="display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:14px 0;border-top:1px solid #e4e4e7;border-bottom:1px solid #e4e4e7;margin-bottom:26px">
+<span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'Ubuntu Mono',monospace;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;color:#71717a">Prepared for</span><span style="font-weight:500;font-size:11.5px;color:#0a0a0a">Northbend Logistics</span></span>
+<span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'Ubuntu Mono',monospace;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;color:#71717a">Contact</span><span style="font-weight:500;font-size:11.5px;color:#0a0a0a">Dana Whitfield, COO</span></span>
+<span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'Ubuntu Mono',monospace;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;color:#71717a">Issued</span><span style="font-weight:500;font-size:11.5px;color:#0a0a0a">10 August 2026</span></span>
+<span style="display:flex;flex-direction:column;gap:3px"><span style="font-family:'Ubuntu Mono',monospace;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;color:#71717a">Term</span><span style="font-weight:500;font-size:11.5px;color:#0a0a0a">12 months, 30-day exit</span></span>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:28px">
+<div style="border:1px solid #e4e4e7;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:#ffffff">
+<sc-if value="{{ recGood }}" hint-placeholder-val="{{ false }}"><div style="height:4px;background:var(--q-accent,#007fee)"></div></sc-if><sc-if value="{{ plainGood }}" hint-placeholder-val="{{ true }}"><div style="height:4px;background:#e4e4e7"></div></sc-if>
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px;flex:1">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:17px">
+<span style="font-family:Montserrat,sans-serif;font-weight:600;font-size:13px;letter-spacing:-0.01em;color:#0a0a0a">Foundation</span>
+<sc-if value="{{ recGood }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Ubuntu Mono',monospace;font-size:6.5px;letter-spacing:0.14em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap;color:#ffffff;background:var(--q-accent,#007fee)">Recommended</span></sc-if>
+</div>
+<p style="font-size:10px;line-height:1.5;color:#52525b;min-height:30px">Keep it running. Monitoring, patching, and a real human on the other end of the ticket.</p>
+<div style="display:flex;align-items:baseline;gap:5px;padding-top:2px;border-top:1px solid #f4f4f5">
+<span style="font-family:Montserrat,sans-serif;font-weight:700;font-size:26px;letter-spacing:-0.03em;color:#0a0a0a;line-height:1.2">$2,400</span>
+<span style="font-family:'Ubuntu Mono',monospace;font-size:8.5px;color:#71717a">{{ termLabel }}</span>
+</div>
+<ul style="display:flex;flex-direction:column;gap:7px;font-size:10px;line-height:1.45;color:#3f3f46">
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>24/7 monitoring and alerting</span></li>
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>Patch and endpoint management</span></li>
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>Next-business-day response SLA</span></li>
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>Backup verification, monthly</span></li>
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>Up to 40 seats</span></li>
+</ul>
+<span style="margin-top:auto;padding-top:10px;font-family:'Ubuntu Mono',monospace;font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:#a1a1aa">Best for stable teams</span>
+</div>
+</div>
+<div style="border:1px solid #e4e4e7;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:#ffffff">
+<sc-if value="{{ recBetter }}" hint-placeholder-val="{{ true }}"><div style="height:4px;background:var(--q-accent,#007fee)"></div></sc-if><sc-if value="{{ plainBetter }}" hint-placeholder-val="{{ false }}"><div style="height:4px;background:#e4e4e7"></div></sc-if>
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px;flex:1">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:17px">
+<span style="font-family:Montserrat,sans-serif;font-weight:600;font-size:13px;letter-spacing:-0.01em;color:#0a0a0a">Partnership</span>
+<sc-if value="{{ recBetter }}" hint-placeholder-val="{{ true }}"><span style="font-family:'Ubuntu Mono',monospace;font-size:6.5px;letter-spacing:0.14em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap;color:#ffffff;background:var(--q-accent,#007fee)">Recommended</span></sc-if>
+</div>
+<p style="font-size:10px;line-height:1.5;color:#52525b;min-height:30px">Foundation, plus a roadmap. We plan the year with you instead of reacting to it.</p>
+<div style="display:flex;align-items:baseline;gap:5px;padding-top:2px;border-top:1px solid #f4f4f5">
+<span style="font-family:Montserrat,sans-serif;font-weight:700;font-size:26px;letter-spacing:-0.03em;color:#0a0a0a;line-height:1.2">$4,800</span>
+<span style="font-family:'Ubuntu Mono',monospace;font-size:8.5px;color:#71717a">{{ termLabel }}</span>
+</div>
+<ul style="display:flex;flex-direction:column;gap:7px;font-size:10px;line-height:1.45;color:#3f3f46">
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>Everything in Foundation</span></li>
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>Four-hour response SLA</span></li>
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>Quarterly roadmap and budget review</span></li>
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>Security posture reporting</span></li>
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>Up to 120 seats</span></li>
+</ul>
+<span style="margin-top:auto;padding-top:10px;font-family:'Ubuntu Mono',monospace;font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:#a1a1aa">Best for growing teams</span>
+</div>
+</div>
+<div style="border:1px solid #e4e4e7;border-radius:8px;overflow:hidden;display:flex;flex-direction:column;background:#ffffff">
+<sc-if value="{{ recBest }}" hint-placeholder-val="{{ false }}"><div style="height:4px;background:var(--q-accent,#007fee)"></div></sc-if><sc-if value="{{ plainBest }}" hint-placeholder-val="{{ true }}"><div style="height:4px;background:#e4e4e7"></div></sc-if>
+<div style="padding:16px;display:flex;flex-direction:column;gap:12px;flex:1">
+<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:17px">
+<span style="font-family:Montserrat,sans-serif;font-weight:600;font-size:13px;letter-spacing:-0.01em;color:#0a0a0a">Embedded</span>
+<sc-if value="{{ recBest }}" hint-placeholder-val="{{ false }}"><span style="font-family:'Ubuntu Mono',monospace;font-size:6.5px;letter-spacing:0.14em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap;color:#ffffff;background:var(--q-accent,#007fee)">Recommended</span></sc-if>
+</div>
+<p style="font-size:10px;line-height:1.5;color:#52525b;min-height:30px">Your technology arm. Named engineers, a fractional CTO, and project work included.</p>
+<div style="display:flex;align-items:baseline;gap:5px;padding-top:2px;border-top:1px solid #f4f4f5">
+<span style="font-family:Montserrat,sans-serif;font-weight:700;font-size:26px;letter-spacing:-0.03em;color:#0a0a0a;line-height:1.2">$8,600</span>
+<span style="font-family:'Ubuntu Mono',monospace;font-size:8.5px;color:#71717a">{{ termLabel }}</span>
+</div>
+<ul style="display:flex;flex-direction:column;gap:7px;font-size:10px;line-height:1.45;color:#3f3f46">
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>Everything in Partnership</span></li>
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>One-hour response, 24/7 escalation</span></li>
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>Named engineer and fractional CTO</span></li>
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>40 project hours each month</span></li>
+<li style="display:flex;gap:7px"><span style="font-family:'Ubuntu Mono',monospace;color:#a1a1aa;flex:none">—</span><span>Unlimited seats</span></li>
+</ul>
+<span style="margin-top:auto;padding-top:10px;font-family:'Ubuntu Mono',monospace;font-size:8px;letter-spacing:0.1em;text-transform:uppercase;color:#a1a1aa">Best for scaling teams</span>
+</div>
+</div>
+</div>
+<sc-if value="{{ showComparison }}" hint-placeholder-val="{{ true }}">
+<div style="margin-bottom:26px">
+<h2 style="font-family:Montserrat,sans-serif;font-weight:600;font-size:15px;letter-spacing:-0.01em;color:#0a0a0a;margin-bottom:12px">What changes between tiers</h2>
+<table style="font-size:10px">
+<thead>
+<tr>
+<th style="text-align:left;font-family:'Ubuntu Mono',monospace;font-weight:400;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;color:#71717a;padding:0 10px 7px 0;border-bottom:1px solid #d4d4d8">Capability</th>
+<th style="text-align:left;font-family:'Ubuntu Mono',monospace;font-weight:400;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;color:#71717a;padding:0 10px 7px;border-bottom:1px solid #d4d4d8;width:20%">Foundation</th>
+<th style="text-align:left;font-family:'Ubuntu Mono',monospace;font-weight:400;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;color:#71717a;padding:0 10px 7px;border-bottom:1px solid #d4d4d8;width:20%">Partnership</th>
+<th style="text-align:left;font-family:'Ubuntu Mono',monospace;font-weight:400;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;color:#71717a;padding:0 0 7px 10px;border-bottom:1px solid #d4d4d8;width:20%">Embedded</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="padding:8px 10px 8px 0;border-bottom:1px solid #f4f4f5;color:#3f3f46">Response SLA</td>
+<td style="padding:8px 10px;border-bottom:1px solid #f4f4f5;color:#52525b">Next business day</td>
+<td style="padding:8px 10px;border-bottom:1px solid #f4f4f5;color:#52525b">Four hours</td>
+<td style="padding:8px 0 8px 10px;border-bottom:1px solid #f4f4f5;color:#0a0a0a;font-weight:500">One hour, 24/7</td>
+</tr>
+<tr>
+<td style="padding:8px 10px 8px 0;border-bottom:1px solid #f4f4f5;color:#3f3f46">Strategic review</td>
+<td style="padding:8px 10px;border-bottom:1px solid #f4f4f5;color:#a1a1aa">—</td>
+<td style="padding:8px 10px;border-bottom:1px solid #f4f4f5;color:#52525b">Quarterly</td>
+<td style="padding:8px 0 8px 10px;border-bottom:1px solid #f4f4f5;color:#0a0a0a;font-weight:500">Monthly</td>
+</tr>
+<tr>
+<td style="padding:8px 10px 8px 0;border-bottom:1px solid #f4f4f5;color:#3f3f46">Project hours included</td>
+<td style="padding:8px 10px;border-bottom:1px solid #f4f4f5;color:#a1a1aa">—</td>
+<td style="padding:8px 10px;border-bottom:1px solid #f4f4f5;color:#52525b">8 / month</td>
+<td style="padding:8px 0 8px 10px;border-bottom:1px solid #f4f4f5;color:#0a0a0a;font-weight:500">40 / month</td>
+</tr>
+<tr>
+<td style="padding:8px 10px 8px 0;border-bottom:1px solid #f4f4f5;color:#3f3f46">Dedicated engineer</td>
+<td style="padding:8px 10px;border-bottom:1px solid #f4f4f5;color:#a1a1aa">—</td>
+<td style="padding:8px 10px;border-bottom:1px solid #f4f4f5;color:#52525b">Shared pod</td>
+<td style="padding:8px 0 8px 10px;border-bottom:1px solid #f4f4f5;color:#0a0a0a;font-weight:500">Named</td>
+</tr>
+<tr>
+<td style="padding:8px 10px 8px 0;border-bottom:1px solid #f4f4f5;color:#3f3f46">Seats covered</td>
+<td style="padding:8px 10px;border-bottom:1px solid #f4f4f5;color:#52525b">Up to 40</td>
+<td style="padding:8px 10px;border-bottom:1px solid #f4f4f5;color:#52525b">Up to 120</td>
+<td style="padding:8px 0 8px 10px;border-bottom:1px solid #f4f4f5;color:#0a0a0a;font-weight:500">Unlimited</td>
+</tr>
+</tbody>
+</table>
+</div>
+</sc-if>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:22px;padding-top:18px;border-top:1px solid #e4e4e7">
+<div>
+<h3 style="font-family:Montserrat,sans-serif;font-weight:600;font-size:11px;letter-spacing:-0.005em;color:#0a0a0a;margin-bottom:8px">Terms</h3>
+<p style="font-size:9.5px;line-height:1.6;color:#52525b">Billed monthly in advance, net 15. Twelve-month term with a 30-day exit for convenience. Seat counts are trued up quarterly; hardware, licensing, and third-party subscriptions are passed through at cost. Onboarding is a one-time $1,800 and is waived on Embedded.</p>
+</div>
+<sc-if value="{{ showSignature }}" hint-placeholder-val="{{ true }}">
+<div>
+<h3 style="font-family:Montserrat,sans-serif;font-weight:600;font-size:11px;letter-spacing:-0.005em;color:#0a0a0a;margin-bottom:8px">Accepted by</h3>
+<div style="display:grid;grid-template-columns:1fr 90px;gap:14px;margin-top:22px">
+<span style="border-top:1px solid #a1a1aa;padding-top:5px;font-family:'Ubuntu Mono',monospace;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;color:#71717a">Signature</span>
+<span style="border-top:1px solid #a1a1aa;padding-top:5px;font-family:'Ubuntu Mono',monospace;font-size:7.5px;letter-spacing:0.14em;text-transform:uppercase;color:#71717a">Date</span>
+</div>
+<p style="margin-top:10px;font-size:9.5px;line-height:1.6;color:#71717a">Return a signed copy to <span style="font-family:'Ubuntu Mono',monospace;color:#52525b">ridge@wrld.tech</span> and we will schedule onboarding within five business days.</p>
+</div>
+</sc-if>
+</div>
+</div>
+</x-import>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:900,&quot;height&quot;:1170},&quot;recommended&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;Good&quot;,&quot;Better&quot;,&quot;Best&quot;,&quot;None&quot;],&quot;default&quot;:&quot;Better&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Quote&quot;},&quot;accent&quot;:{&quot;editor&quot;:&quot;color&quot;,&quot;options&quot;:[&quot;#007fee&quot;,&quot;#00adee&quot;,&quot;#EE9300&quot;,&quot;#0a0a0a&quot;],&quot;default&quot;:&quot;#007fee&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Quote&quot;},&quot;term&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;per month&quot;,&quot;per year&quot;,&quot;one-time&quot;],&quot;default&quot;:&quot;per month&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Quote&quot;},&quot;showComparison&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;},&quot;showSignature&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;,&quot;section&quot;:&quot;Sections&quot;}}">
+class Component extends DCLogic {
+  syncAccent() {
+    document.documentElement.style.setProperty('--q-accent', this.props.accent ?? '#007fee');
+  }
+  componentDidMount() {
+    this.syncAccent();
+    // doc-page measures its running header on connect; our slotted header
+    // arrives with the React mount, so ask for one more pass.
+    const nudge = () => document.querySelectorAll('doc-page').forEach((p) => p._scheduleMeasure && p._scheduleMeasure());
+    nudge();
+    setTimeout(nudge, 200);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(nudge);
+  }
+  componentDidUpdate() { this.syncAccent(); }
+  renderVals() {
+    const rec = this.props.recommended ?? 'Better';
+    return {
+      recGood: rec === 'Good',
+      recBetter: rec === 'Better',
+      recBest: rec === 'Best',
+      plainGood: rec !== 'Good',
+      plainBetter: rec !== 'Better',
+      plainBest: rec !== 'Best',
+      termLabel: this.props.term ?? 'per month',
+      showComparison: this.props.showComparison ?? true,
+      showSignature: this.props.showSignature ?? true
+    };
+  }
+}
+</script>
+</body>
+</html>

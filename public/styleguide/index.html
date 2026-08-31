@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WRLD Design System · Styleguide</title>
+  <meta name="description" content="Reference style guide for the WRLD design system — colors, typography, logos, and interaction patterns." />
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/logos/favicons/favicon-32x32.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="../assets/logos/favicons/favicon-180x180.png" />
+  <link rel="manifest" href="../assets/logos/favicons/site.webmanifest" />
+
+  <template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0B0B0C"/><text x="50" y="50" font-family="Montserrat,Helvetica,Arial,sans-serif" font-size="22" font-weight="700" letter-spacing="1" fill="#FFFFFF" text-anchor="middle" dominant-baseline="central">WRLD</text><rect x="30" y="62" width="40" height="4" fill="#4F8BFF"/></svg></template>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Ubuntu:wght@300;400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tokens — the source of truth -->
+  <link rel="stylesheet" href="../tokens/tokens.css" />
+
+  <style>
+    /* ==========================================================
+       Styleguide scaffolding — not for consumption in apps.
+       All consumable styling lives in ../tokens/tokens.css.
+       ========================================================== */
+    *,
+    *::before,
+    *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--wrld-bg);
+      color: var(--wrld-fg);
+      font-family: var(--wrld-font-body);
+      font-size: var(--wrld-fs-body);
+      line-height: var(--wrld-lh-body);
+      -webkit-font-smoothing: antialiased;
+      transition: background var(--wrld-duration-default) var(--wrld-ease-standard),
+                  color var(--wrld-duration-default) var(--wrld-ease-standard);
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--wrld-font-display);
+      letter-spacing: var(--wrld-ls-display);
+      line-height: var(--wrld-lh-heading);
+      margin: 0 0 var(--wrld-space-4);
+      font-weight: var(--wrld-fw-semibold);
+    }
+
+    .shell {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: var(--wrld-space-12) var(--wrld-space-6);
+    }
+
+    /* ---- Top bar ---------------------------------------------------- */
+    header.top {
+      position: sticky;
+      top: 0;
+      z-index: var(--wrld-z-sticky);
+      background: color-mix(in srgb, var(--wrld-bg) 88%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: var(--wrld-border-hairline) solid var(--wrld-border);
+    }
+    header.top .inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      row-gap: var(--wrld-space-3);
+      gap: var(--wrld-space-6);
+      padding: var(--wrld-space-4) var(--wrld-space-6);
+      max-width: 1200px;
+      margin: 0 auto;
+      box-sizing: border-box;
+    }
+    header.top .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--wrld-space-3);
+      color: var(--wrld-logo);
+    }
+    header.top .brand img.mark {
+      height: 28px; width: 28px; object-fit: contain; display: block;
+      filter: var(--wrld-logo-filter, none);
+    }
+    [data-theme="dark"] header.top .brand img.mark { filter: invert(1); }
+    @media (prefers-color-scheme: dark) { [data-theme="auto"] header.top .brand img.mark { filter: invert(1); } }
+    header.top .brand .lockup-text {
+      display: inline-flex; flex-direction: column; line-height: 1;
+    }
+    header.top .brand .wordmark {
+      font-family: var(--wrld-font-display); font-weight: 700;
+      font-size: 18px; letter-spacing: 0.04em; color: var(--wrld-fg);
+    }
+    header.top .brand .sub {
+      font-family: var(--wrld-font-display); font-weight: 500;
+      font-size: 9px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--wrld-fg-muted); margin-top: 4px;
+    }
+    header.top nav {
+      display: flex;
+      gap: clamp(18px, 3vw, 36px);
+      min-width: 0;
+      flex-shrink: 1;
+    }
+    header.top nav a {
+      position: relative;
+      color: var(--wrld-fg);
+      text-decoration: none;
+      font-family: var(--wrld-font-display);
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding-bottom: 8px;
+      transition: color 220ms cubic-bezier(.22,1,.36,1);
+    }
+    header.top nav a::after {
+      content: '';
+      position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+      background: var(--wrld-accent-primary);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 220ms cubic-bezier(.22,1,.36,1);
+    }
+    header.top nav a:hover { color: var(--wrld-accent-primary); }
+    header.top nav a:hover::after { transform: scaleX(1); }
+
+    /* ---- Theme toggle ---------------------------------------------- */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--wrld-space-2);
+      padding: var(--wrld-space-2) var(--wrld-space-4);
+      background: transparent;
+      color: var(--wrld-fg);
+      border: var(--wrld-border-hairline) solid var(--wrld-border-strong);
+      border-radius: var(--wrld-radius-pill);
+      font: inherit;
+      font-size: var(--wrld-fs-body-sm);
+      cursor: pointer;
+      transition: border-color var(--wrld-duration-default) var(--wrld-ease-standard),
+                  box-shadow var(--wrld-duration-default) var(--wrld-ease-standard);
+    }
+    .theme-toggle:hover {
+      border-color: var(--wrld-accent-primary);
+      box-shadow: var(--wrld-shadow-accent-primary);
+    }
+    .theme-toggle:focus-visible { outline: none; box-shadow: var(--wrld-focus-ring); }
+
+    /* ---- Sections -------------------------------------------------- */
+    section {
+      padding: var(--wrld-space-16) 0;
+      border-bottom: var(--wrld-border-hairline) solid var(--wrld-border);
+    }
+    section:last-of-type { border-bottom: none; }
+
+    .eyebrow {
+      font-family: var(--wrld-font-display);
+      font-weight: var(--wrld-fw-medium);
+      font-size: var(--wrld-fs-caption);
+      letter-spacing: var(--wrld-ls-eyebrow);
+      text-transform: uppercase;
+      color: var(--wrld-fg-subtle);
+      margin-bottom: var(--wrld-space-3);
+    }
+    .section-title {
+      font-size: var(--wrld-fs-display-md);
+      font-weight: var(--wrld-fw-semibold);
+      margin-bottom: var(--wrld-space-8);
+    }
+
+    /* ---- Hero ------------------------------------------------------ */
+    .hero {
+      padding: var(--wrld-space-20) 0 var(--wrld-space-16);
+    }
+    .hero h1 {
+      font-size: var(--wrld-fs-display-xl);
+      font-weight: var(--wrld-fw-bold);
+      max-width: 18ch;
+      margin-bottom: var(--wrld-space-6);
+    }
+    .hero p.lede {
+      font-size: var(--wrld-fs-body-lg);
+      color: var(--wrld-fg-muted);
+      max-width: 60ch;
+      margin-bottom: var(--wrld-space-8);
+    }
+
+    /* ---- Hero interactive wordmark (the signature moment) --------- */
+    .wrldmark-interactive {
+      display: inline-block;
+      font-family: var(--wrld-font-display);
+      font-weight: var(--wrld-fw-bold);
+      font-size: clamp(6rem, 14vw, 14rem);
+      letter-spacing: var(--wrld-ls-display);
+      color: var(--wrld-fg);
+      cursor: pointer;
+      position: relative;
+      transition: text-shadow var(--wrld-duration-emphasis) var(--wrld-ease-standard),
+                  color var(--wrld-duration-emphasis) var(--wrld-ease-standard);
+      user-select: none;
+      line-height: 1;
+    }
+    .wrldmark-interactive::before {
+      content: '';
+      position: absolute;
+      inset: -2rem -1rem;
+      pointer-events: none;
+      background: var(--wrld-accent-gradient);
+      opacity: 0;
+      filter: blur(60px);
+      transition: opacity var(--wrld-duration-emphasis) var(--wrld-ease-standard);
+      z-index: -1;
+    }
+    .wrldmark-interactive:hover {
+      animation: wrld-glow-cycle 2.4s var(--wrld-ease-standard) infinite;
+    }
+    .wrldmark-interactive:hover::before { opacity: 0.45; }
+
+    @keyframes wrld-glow-cycle {
+      0%   { text-shadow: 0 0 40px rgb(var(--wrld-accent-primary-rgb) / 0.55),
+                          0 0 2px rgb(var(--wrld-accent-primary-rgb) / 0.35); }
+      50%  { text-shadow: 0 0 40px rgb(var(--wrld-accent-secondary-rgb) / 0.55),
+                          0 0 2px rgb(var(--wrld-accent-secondary-rgb) / 0.35); }
+      100% { text-shadow: 0 0 40px rgb(var(--wrld-accent-warm-rgb) / 0.55),
+                          0 0 2px rgb(var(--wrld-accent-warm-rgb) / 0.35); }
+    }
+
+    /* ---- Color swatches ------------------------------------------- */
+    .swatches {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+      gap: var(--wrld-space-3);
+    }
+    .swatch {
+      border: var(--wrld-border-hairline) solid var(--wrld-border);
+      border-radius: var(--wrld-radius-md);
+      overflow: hidden;
+      background: var(--wrld-bg-elevated);
+    }
+    .swatch .chip {
+      height: 80px;
+    }
+    .swatch .meta {
+      padding: var(--wrld-space-3);
+      font-size: var(--wrld-fs-caption);
+    }
+    .swatch .meta .name {
+      font-weight: var(--wrld-fw-semibold);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .swatch .meta .hex {
+      font-family: var(--wrld-font-mono);
+      color: var(--wrld-fg-muted);
+    }
+
+    .swatch-group { margin-bottom: var(--wrld-space-10); }
+    .swatch-group h3 {
+      font-size: var(--wrld-fs-h4);
+      margin-bottom: var(--wrld-space-2);
+    }
+    .swatch-group p.hint {
+      color: var(--wrld-fg-muted);
+      font-size: var(--wrld-fs-body-sm);
+      margin: 0 0 var(--wrld-space-4);
+    }
+
+    /* ---- Type specimens ------------------------------------------- */
+    .type-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      gap: var(--wrld-space-6);
+      padding: var(--wrld-space-4) 0;
+      border-bottom: var(--wrld-border-hairline) solid var(--wrld-border);
+      align-items: baseline;
+    }
+    .type-row:last-child { border-bottom: none; }
+    .type-row .label {
+      font-family: var(--wrld-font-mono);
+      font-size: var(--wrld-fs-caption);
+      color: var(--wrld-fg-muted);
+      letter-spacing: var(--wrld-ls-eyebrow);
+      text-transform: uppercase;
+    }
+
+    /* ---- Buttons -------------------------------------------------- */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--wrld-space-4);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--wrld-space-2);
+      padding: var(--wrld-space-3) var(--wrld-space-6);
+      font-family: var(--wrld-font-body);
+      font-weight: var(--wrld-fw-medium);
+      font-size: var(--wrld-fs-body-sm);
+      text-decoration: none;
+      border-radius: var(--wrld-radius-sm);
+      cursor: pointer;
+      border: var(--wrld-border-hairline) solid transparent;
+      transition: all var(--wrld-duration-default) var(--wrld-ease-standard);
+    }
+    .btn-primary {
+      background: var(--wrld-fg);
+      color: var(--wrld-fg-inverse);
+    }
+    .btn-primary:hover {
+      box-shadow: var(--wrld-shadow-accent-primary);
+      transform: translateY(-1px);
+    }
+    .btn-primary:focus-visible { outline: none; box-shadow: var(--wrld-focus-ring); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--wrld-fg);
+      border-color: var(--wrld-border-strong);
+    }
+    .btn-ghost:hover {
+      border-color: var(--wrld-accent-primary);
+      box-shadow: var(--wrld-shadow-accent-primary);
+    }
+
+    .btn-commerce {
+      background: transparent;
+      color: var(--wrld-fg);
+      border-color: var(--wrld-border-strong);
+    }
+    .btn-commerce:hover {
+      border-color: var(--wrld-accent-warm);
+      box-shadow: var(--wrld-shadow-accent-warm);
+    }
+
+    /* ---- Logo gallery --------------------------------------------- */
+    .logo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--wrld-space-6);
+    }
+    /* Card chrome follows the page theme so all eight read as equal cards.
+       Only the inner art plate is pinned — black artwork always on white,
+       white artwork always on near-black. */
+    .logo-card {
+      --plate: #FFFFFF;
+      --plate-line: rgba(11,11,12,0.12);
+      border: var(--wrld-border-hairline) solid var(--wrld-border);
+      border-radius: var(--wrld-radius-md);
+      padding: var(--wrld-space-6);
+      background: var(--wrld-bg-elevated);
+      display: flex;
+      flex-direction: column;
+      gap: var(--wrld-space-4);
+      min-height: 200px;
+      justify-content: space-between;
+    }
+    .logo-card.inverse {
+      --plate: #0B0B0C;
+      --plate-line: rgba(255,255,255,0.14);
+    }
+    .logo-card .art {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      min-height: 100px;
+      background: var(--plate);
+      border: var(--wrld-border-hairline) solid var(--plate-line);
+      border-radius: var(--wrld-radius-sm);
+      padding: var(--wrld-space-5);
+    }
+    .logo-card .art img, .logo-card .art svg {
+      max-width: 100%;
+      max-height: 100px;
+      height: auto;
+    }
+    .logo-card .meta {
+      font-size: var(--wrld-fs-caption);
+      color: var(--wrld-fg-muted);
+    }
+    .logo-card .meta .name {
+      display: block;
+      font-weight: var(--wrld-fw-semibold);
+      color: var(--wrld-fg);
+      margin-bottom: 2px;
+    }
+    .logo-card .meta .path {
+      font-family: var(--wrld-font-mono);
+      font-size: 11px;
+    }
+
+    /* ---- Lockup recipe (mark + wordmark + sub) -------------------- */
+    .lockup-demo {
+      display: inline-flex; align-items: center; gap: 12px; line-height: 1;
+    }
+    .lockup-demo img.mark {
+      height: 44px; width: 44px; object-fit: contain; display: block;
+    }
+    .lockup-demo .text { display: inline-flex; flex-direction: column; }
+    .lockup-demo .wordmark {
+      font-family: var(--wrld-font-display); font-weight: 700;
+      font-size: 30px; letter-spacing: 0.04em; color: var(--wrld-fg);
+    }
+    .lockup-demo .sub {
+      font-family: var(--wrld-font-display); font-weight: 500;
+      font-size: 11px; letter-spacing: 0.20em; text-transform: uppercase;
+      margin-top: 6px; color: var(--wrld-fg-muted);
+    }
+    .lockup-demo--sm img.mark { height: 28px; width: 28px; }
+    .lockup-demo--sm .wordmark { font-size: 20px; }
+    .lockup-demo--sm .sub { font-size: 9px; margin-top: 4px; }
+    .logo-card .lockup-demo .wordmark { color: #0B0B0C; }
+    .logo-card .lockup-demo .sub { color: rgba(11,11,12,0.7); }
+    .logo-card.inverse .lockup-demo .wordmark { color: #FFFFFF; }
+    .logo-card.inverse .lockup-demo .sub { color: rgba(255,255,255,0.7); }
+    .logo-card .recipe {
+      font-family: var(--wrld-font-mono); font-size: 11px;
+      color: var(--wrld-fg-subtle);
+      margin-top: var(--wrld-space-3);
+      line-height: 1.5;
+    }
+
+    /* ---- Spacing scale visual ------------------------------------- */
+    .space-row {
+      display: flex;
+      align-items: center;
+      gap: var(--wrld-space-4);
+      padding: var(--wrld-space-2) 0;
+      font-family: var(--wrld-font-mono);
+      font-size: var(--wrld-fs-caption);
+    }
+    .space-row .bar {
+      background: var(--wrld-fg);
+      height: 8px;
+      border-radius: 2px;
+    }
+    .space-row .caption { color: var(--wrld-fg-muted); min-width: 10ch; }
+
+    /* ---- Cards ---------------------------------------------------- */
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: var(--wrld-space-6);
+    }
+    .card {
+      padding: var(--wrld-space-6);
+      border: var(--wrld-border-hairline) solid var(--wrld-border);
+      border-radius: var(--wrld-radius-md);
+      background: var(--wrld-bg-elevated);
+      transition: border-color var(--wrld-duration-default) var(--wrld-ease-standard),
+                  box-shadow var(--wrld-duration-default) var(--wrld-ease-standard),
+                  transform var(--wrld-duration-default) var(--wrld-ease-standard);
+    }
+    .card:hover {
+      border-color: var(--wrld-accent-primary);
+      box-shadow: var(--wrld-shadow-accent-primary);
+      transform: translateY(-2px);
+    }
+    .card h3 {
+      font-size: var(--wrld-fs-h4);
+      margin-bottom: var(--wrld-space-2);
+    }
+    .card p {
+      color: var(--wrld-fg-muted);
+      font-size: var(--wrld-fs-body-sm);
+      margin: 0;
+    }
+
+    /* ---- Footer --------------------------------------------------- */
+    footer {
+      padding: var(--wrld-space-12) 0;
+      color: var(--wrld-fg-subtle);
+      font-size: var(--wrld-fs-body-sm);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: var(--wrld-space-4);
+    }
+    footer code {
+      font-family: var(--wrld-font-mono);
+      color: var(--wrld-fg-muted);
+    }
+
+    /* ---- Small utilities ----------------------------------------- */
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--wrld-space-2);
+      padding: 4px 10px;
+      font-size: var(--wrld-fs-caption);
+      font-family: var(--wrld-font-mono);
+      border: var(--wrld-border-hairline) solid var(--wrld-border-strong);
+      border-radius: var(--wrld-radius-pill);
+      color: var(--wrld-fg-muted);
+    }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="inner">
+      <a class="brand" href="#top" aria-label="WRLD Design System home">
+        <img class="mark" src="../assets/logos/wrld-mark-black.png" alt="WRLD" style="width: 42px; height: 42px" />
+        <span class="lockup-text">
+          <span class="wordmark" style="font-size: 21px; align-self: stretch; line-height: 21.7px; text-align: left">WRLD</span>
+          <span class="sub" style="font-size: 11px; white-space: nowrap">DESIGN SYSTEM</span>
+        </span>
+      </a>
+      <nav style="display: flex; align-self: flex-end">
+        <a href="#colors">Colors</a>
+        <a href="#type">Typography</a>
+        <a href="#logos">Logos</a>
+        <a href="#spacing">Spacing</a>
+        <a href="#components">Components</a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">
+        <span id="themeIcon" aria-hidden="true">◐</span>
+        <span id="themeLabel">Dark</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mark ships as real vector SVGs in ../assets/logos/svg/ (PNG fallbacks alongside).
+       The lockup pattern (mark + Montserrat WRLD + right-aligned uppercase sub-label) is
+       reproduced directly in markup; no inline SVG symbol needed. -->
+
+  <main class="shell" id="top">
+
+    <!-- ====== HERO ====== -->
+    <section class="hero">
+      <div class="eyebrow">WRLD · Design System · v1.142</div>
+      <h1 style="font-size: 67.64px">Hover the wordmark.</h1>
+      <p class="lede" style="font-size: 19.2px">
+        WRLD's visual system is dark/light-mode monochromatic. Accents live in the interaction layer —
+        a hover glow on the wordmark, a focus ring on a CTA, a gradient sweep on a page transition.
+        Static surfaces stay quiet; brand energy arrives on interaction.
+      </p>
+      <div class="wrldmark-interactive" tabindex="0" style="font-size: 118.94px">WRLD AI</div>
+    </section>
+
+    <!-- ====== COLORS ====== -->
+    <section id="colors">
+      <div class="eyebrow">01 · Color</div>
+      <h2 class="section-title">A monochrome system with three interactive accents.</h2>
+
+      <div class="swatch-group">
+        <h3>Monochrome scale</h3>
+        <p class="hint">The full range. Semantic tokens map to these — swap mode to see them re-anchor.</p>
+        <div class="swatches" id="swatchMono"></div>
+      </div>
+
+      <div class="swatch-group">
+        <h3>Accent colors <span class="tag">interactive only</span></h3>
+        <p class="hint">Used on hover, focus, motion, gradients — never as static page fills.</p>
+        <div class="swatches" id="swatchAccent"></div>
+      </div>
+
+      <div class="swatch-group">
+        <h3>Semantic (current theme)</h3>
+        <p class="hint">Mode-aware. Toggle theme above to see these re-map.</p>
+        <div class="swatches" id="swatchSemantic"></div>
+      </div>
+    </section>
+
+    <!-- ====== TYPE ====== -->
+    <section id="type">
+      <div class="eyebrow">02 · Typography</div>
+      <h2 class="section-title">Montserrat display · Ubuntu body · Ubuntu Mono.</h2>
+
+      <div class="type-row">
+        <span class="label">display / xl</span>
+        <span style="font-family: var(--wrld-font-display); font-size: 54px; font-weight: 700; line-height: 1">Strategic partner.</span>
+      </div>
+      <div class="type-row">
+        <span class="label">display / lg</span>
+        <span style="font-family: var(--wrld-font-display); font-size: 46px; font-weight: 600; line-height: 1.05">Tech that moves with you.</span>
+      </div>
+      <div class="type-row">
+        <span class="label">h1 · 2.5rem</span>
+        <h1 style="font-size: var(--wrld-fs-h1); margin:0;">Move with urgency and focus.</h1>
+      </div>
+      <div class="type-row">
+        <span class="label">h2 · 2rem</span>
+        <h2 style="font-size: var(--wrld-fs-h2); margin:0;">Innovation at the edge.</h2>
+      </div>
+      <div class="type-row">
+        <span class="label">h3 · 1.5rem</span>
+        <h3 style="font-size: var(--wrld-fs-h3); margin:0;">Foundational integrity.</h3>
+      </div>
+      <div class="type-row">
+        <span class="label">body / lg</span>
+        <p style="font-size: var(--wrld-fs-body-lg); margin:0; max-width:60ch;">
+          Technology should work for your business — not the other way around. WRLD partners with
+          growing businesses to build IT that's reliable, secure, and ready for what's next.
+        </p>
+      </div>
+      <div class="type-row">
+        <span class="label">body</span>
+        <p style="margin:0; max-width:60ch;">
+          We're not a helpdesk. We're the technology arm of your business. We attend to infrastructure
+          the way a CFO attends to finances — proactively, strategically, and with an eye on growth.
+        </p>
+      </div>
+      <div class="type-row">
+        <span class="label">caption</span>
+        <span style="font-size: var(--wrld-fs-caption); color: var(--wrld-fg-muted);">
+          Small-print for footnotes, metadata, and form hints.
+        </span>
+      </div>
+      <div class="type-row">
+        <span class="label">mono</span>
+        <code style="font-family: var(--wrld-font-mono); background: var(--wrld-bg-muted); padding: 4px 8px; border-radius: 4px;">npm install @wrldinc/design-system</code>
+      </div>
+    </section>
+
+    <!-- ====== LOGOS ====== -->
+    <section id="logos">
+      <div class="eyebrow">03 · Logos</div>
+      <h2 class="section-title">One mark. One wordmark. One lockup pattern.</h2>
+      <p class="hint" style="max-width: 60ch; margin: calc(-1 * var(--wrld-space-2)) 0 var(--wrld-space-8);">
+        The mark ships as a single PNG; theme handles dark/light by swapping which file is rendered.
+        The full lockup is a recipe — mark + Montserrat <strong>WRLD</strong> + uppercase sub-label.
+        Sub-brand variants (Tech, Host, Design, AI, Services…) are built by changing the sub-label only.
+      </p>
+
+      <div class="logo-grid">
+        <div class="logo-card">
+          <div class="art">
+            <img src="../assets/logos/svg/wrld-mark-black.svg" alt="WRLD mark, black" style="max-height:96px;" />
+          </div>
+          <div class="meta">
+            <span class="name">Mark — black</span>
+            <span class="path">assets/logos/svg/wrld-mark-black.svg</span>
+          </div>
+        </div>
+        <div class="logo-card inverse">
+          <div class="art">
+            <img src="../assets/logos/svg/wrld-mark-white.svg" alt="WRLD mark, white" style="max-height:96px;" />
+          </div>
+          <div class="meta">
+            <span class="name">Mark — white</span>
+            <span class="path">assets/logos/svg/wrld-mark-white.svg</span>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="art">
+            <span class="lockup-demo">
+              <img class="mark" src="../assets/logos/wrld-mark-black.png" alt="" />
+              <span class="text">
+                <span class="wordmark">WRLD</span>
+                <span class="sub">DESIGN SYSTEM</span>
+              </span>
+            </span>
+          </div>
+          <div class="meta">
+            <span class="name">Lockup — dark on light</span>
+            <span class="path">recipe · mark-black + WRLD + sub</span>
+          </div>
+        </div>
+        <div class="logo-card inverse">
+          <div class="art">
+            <span class="lockup-demo">
+              <img class="mark" src="../assets/logos/wrld-mark-white.png" alt="" />
+              <span class="text">
+                <span class="wordmark">WRLD</span>
+                <span class="sub">DESIGN SYSTEM</span>
+              </span>
+            </span>
+          </div>
+          <div class="meta">
+            <span class="name">Lockup — light on dark</span>
+            <span class="path">recipe · mark-white + WRLD + sub</span>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="art">
+            <img src="../assets/logos/svg/wrld-tech-black.svg" alt="WRLD Tech lockup" style="max-height:88px; width:100%;" />
+          </div>
+          <div class="meta">
+            <span class="name">WRLD Tech — black</span>
+            <span class="path">assets/logos/svg/wrld-tech-black.svg</span>
+          </div>
+        </div>
+        <div class="logo-card inverse">
+          <div class="art">
+            <img src="../assets/logos/svg/wrld-tech-white.svg" alt="WRLD Tech lockup, white" style="max-height:88px; width:100%;" />
+          </div>
+          <div class="meta">
+            <span class="name">WRLD Tech — white</span>
+            <span class="path">assets/logos/svg/wrld-tech-white.svg</span>
+          </div>
+        </div>
+
+        <div class="logo-card">
+          <div class="art">
+            <span class="lockup-demo">
+              <img class="mark" src="../assets/logos/wrld-mark-black.png" alt="" />
+              <span class="text">
+                <span class="wordmark">WRLD</span>
+                <span class="sub" id="sub-host">HOST</span>
+              </span>
+            </span>
+          </div>
+          <div class="meta">
+            <span class="name">Sub-brand pattern</span>
+            <span class="path">change sub-label only → Host, Design, AI, Services…</span>
+          </div>
+        </div>
+        <div class="logo-card inverse">
+          <div class="art">
+            <img src="../assets/logos/wrld-mark-light-bg-fallback.png" alt="WRLD mark, white raster fallback" style="max-height:96px;" />
+          </div>
+          <div class="meta">
+            <span class="name">Mark — white, PNG fallback</span>
+            <span class="path">assets/logos/wrld-mark-light-bg-fallback.png · white art, dark bg only (filename is a misnomer)</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== SPACING ====== -->
+    <section id="spacing">
+      <div class="eyebrow">04 · Spacing</div>
+      <h2 class="section-title">4px base — 12 steps.</h2>
+      <div id="spacingScale"></div>
+    </section>
+
+    <!-- ====== COMPONENTS ====== -->
+    <section id="components">
+      <div class="eyebrow">05 · Components</div>
+      <h2 class="section-title">Buttons, cards, focus states.</h2>
+
+      <h3 style="font-size: var(--wrld-fs-h4); margin-bottom: var(--wrld-space-4);">Buttons</h3>
+      <div class="btn-row" style="margin-bottom: var(--wrld-space-10);">
+        <button class="btn btn-primary">Start a conversation</button>
+        <button class="btn btn-ghost">Learn more</button>
+        <button class="btn btn-commerce">Upgrade plan</button>
+      </div>
+
+      <h3 style="font-size: var(--wrld-fs-h4); margin-bottom: var(--wrld-space-4);">Hoverable cards</h3>
+      <div class="card-grid">
+        <div class="card">
+          <h3>Proactive monitoring</h3>
+          <p>We see the issue before your team does. 24/7 coverage, guaranteed response SLAs, real humans.</p>
+        </div>
+        <div class="card">
+          <h3>Strategic partnership</h3>
+          <p>Not a vendor. Not a break-fix shop. A technology partner that treats your infrastructure as its own.</p>
+        </div>
+        <div class="card">
+          <h3>One-stop technology</h3>
+          <p>From hosting to hardware, design to dev, AI to automation — under one roof, one invoice, one team.</p>
+        </div>
+        <div class="card">
+          <h3>Transparent by default</h3>
+          <p>Plain-language reporting, no ticket-queue black holes. You always know what we're working on and why.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== FOOTER ====== -->
+    <footer>
+      <div>
+        <strong>WRLD Design System</strong> · v1.142 · <code>github.com/WRLDInc/DesignSystem</code>
+      </div>
+      <div>© WRLD Inc. · Dallas, TX · <code>ridge@wrld.tech</code></div>
+    </footer>
+  </main>
+
+  <script>
+    // ---------- Theme toggle ----------
+    const root = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const icon = document.getElementById('themeIcon');
+    const label = document.getElementById('themeLabel');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+
+    // 'auto' follows the OS; 'light'/'dark' pin it. Resolved value drives labels.
+    const resolveTheme = (mode) => mode === 'auto' ? (prefersDark.matches ? 'dark' : 'light') : mode;
+
+    function setTheme(mode) {
+      root.setAttribute('data-theme', mode);
+      const resolved = resolveTheme(mode);
+      icon.textContent = mode === 'auto' ? '◑' : (resolved === 'dark' ? '●' : '◐');
+      label.textContent = mode === 'auto' ? 'Auto' : (resolved === 'dark' ? 'Light' : 'Dark');
+      try { window.__wrldTheme = mode; } catch(e) {}
+    }
+    // Cycle auto → dark → light → auto.
+    toggle.addEventListener('click', () => {
+      const cur = root.getAttribute('data-theme') || 'auto';
+      setTheme(cur === 'auto' ? 'dark' : cur === 'dark' ? 'light' : 'auto');
+    });
+    prefersDark.addEventListener('change', () => {
+      if (root.getAttribute('data-theme') === 'auto') setTheme('auto');
+    });
+    setTheme(root.getAttribute('data-theme') || 'auto');
+
+    // ---------- Swatches ----------
+    const mono = [
+      ['mono-0','#ffffff'], ['mono-50','#fafafa'], ['mono-100','#f4f4f5'],
+      ['mono-200','#e4e4e7'], ['mono-300','#d4d4d8'], ['mono-400','#a1a1aa'],
+      ['mono-500','#71717a'], ['mono-600','#52525b'], ['mono-700','#3f3f46'],
+      ['mono-800','#27272a'], ['mono-900','#18181b'], ['mono-950','#0a0a0a'],
+    ];
+    const accents = [
+      ['accent-primary','#007fee'],
+      ['accent-secondary','#00adee'],
+      ['accent-warm','#EE9300'],
+    ];
+    const semantic = ['bg','bg-subtle','bg-muted','fg','fg-muted','fg-subtle','border','logo'];
+
+    function chipHtml(name, value, style = '') {
+      return `
+        <div class="swatch">
+          <div class="chip" style="background:${value}; ${style}"></div>
+          <div class="meta">
+            <span class="name">${name}</span>
+            <span class="hex">${value}</span>
+          </div>
+        </div>`;
+    }
+    document.getElementById('swatchMono').innerHTML =
+      mono.map(([n,v]) => chipHtml(n, v, 'border-bottom: 1px solid rgba(0,0,0,0.05)')).join('');
+    document.getElementById('swatchAccent').innerHTML =
+      accents.map(([n,v]) => chipHtml(n, v)).join('');
+
+    function renderSemantic() {
+      const root = getComputedStyle(document.documentElement);
+      document.getElementById('swatchSemantic').innerHTML =
+        semantic.map(s => {
+          const v = root.getPropertyValue('--wrld-' + s).trim();
+          return chipHtml(s, v || '—', 'border: 1px solid var(--wrld-border);');
+        }).join('');
+    }
+    renderSemantic();
+    new MutationObserver(renderSemantic).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+    prefersDark.addEventListener('change', renderSemantic);
+
+    // ---------- Spacing visual ----------
+    const spaceScale = [0,1,2,3,4,5,6,8,10,12,16,20,30];
+    const remPx = parseFloat(getComputedStyle(document.documentElement).fontSize);
+    document.getElementById('spacingScale').innerHTML = spaceScale.map(step => {
+      const rem = step * 0.25;
+      const px = Math.round(rem * remPx);
+      return `
+        <div class="space-row">
+          <span class="caption">space-${step}</span>
+          <span class="bar" style="width: ${rem}rem"></span>
+          <span class="caption">${rem}rem · ${px}px</span>
+        </div>`;
+    }).join('');
+  </script>
+
+  <!-- ============ Tweaks panel ============================================ -->
+  <div id="tweaks-root"></div>
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel">
+    const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+      "theme": "auto",
+      "accent": "#007fee",
+      "accentWarm": "#EE9300",
+      "fontScale": 1,
+      "subBrand": "DESIGN SYSTEM",
+      "density": "regular",
+      "showHeroGlow": true,
+      "monoBgChips": true
+    }/*EDITMODE-END*/;
+
+    const SUB_BRANDS = [
+      'DESIGN SYSTEM', 'TECH', 'HOST', 'DESIGN', 'AI', 'SERVICES', 'SUPPORT'
+    ];
+
+    function StyleguideTweaks() {
+      const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+
+      // Drive the actual styleguide via DOM/CSS-var side effects.
+      React.useEffect(() => {
+        // setTheme (defined in the page script) also refreshes the toggle label.
+        if (typeof setTheme === 'function') setTheme(t.theme);
+        else document.documentElement.setAttribute('data-theme', t.theme);
+      }, [t.theme]);
+
+      React.useEffect(() => {
+        document.documentElement.style.setProperty('--wrld-accent-primary', t.accent);
+        document.documentElement.style.setProperty('--wrld-accent-warm', t.accentWarm);
+      }, [t.accent, t.accentWarm]);
+
+      React.useEffect(() => {
+        // Scale the root font-size; rem-based tokens reflow.
+        document.documentElement.style.fontSize = (16 * t.fontScale) + 'px';
+      }, [t.fontScale]);
+
+      React.useEffect(() => {
+        const pad = { compact: '6px 12px', regular: '10px 16px', comfy: '14px 20px' }[t.density];
+        document.documentElement.style.setProperty('--wrld-density-pad', pad);
+        document.querySelectorAll('.btn').forEach(b => { b.style.padding = pad; });
+      }, [t.density]);
+
+      React.useEffect(() => {
+        // Update header sub-label + the sub-brand pattern card live.
+        document.querySelectorAll('header.top .brand .sub').forEach(el => {
+          el.textContent = t.subBrand;
+        });
+        const host = document.getElementById('sub-host');
+        if (host) host.textContent = t.subBrand;
+      }, [t.subBrand]);
+
+      React.useEffect(() => {
+        const hero = document.querySelector('.wrldmark-interactive');
+        if (hero) hero.style.setProperty('--hero-glow-disabled', t.showHeroGlow ? '0' : '1');
+      }, [t.showHeroGlow]);
+
+      // Sync FROM the legacy theme toggle button TO our tweak state.
+      React.useEffect(() => {
+        const obs = new MutationObserver(() => {
+          const m = document.documentElement.getAttribute('data-theme');
+          if (m && m !== t.theme) setTweak('theme', m);
+        });
+        obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+        return () => obs.disconnect();
+      }, [t.theme]);
+
+      return (
+        <TweaksPanel title="Styleguide Tweaks">
+          <TweakSection label="Theme" />
+          <TweakRadio  label="Mode" value={t.theme} options={['auto', 'light', 'dark']}
+                       onChange={(v) => setTweak('theme', v)} />
+          <TweakColor  label="Accent · primary"  value={t.accent}
+                       onChange={(v) => setTweak('accent', v)} />
+          <TweakColor  label="Accent · warm" value={t.accentWarm}
+                       onChange={(v) => setTweak('accentWarm', v)} />
+
+          <TweakSection label="Type" />
+          <TweakSlider label="Type scale" value={t.fontScale} min={0.85} max={1.25} step={0.01}
+                       unit="×" onChange={(v) => setTweak('fontScale', v)} />
+
+          <TweakSection label="Density" />
+          <TweakRadio  label="Buttons" value={t.density}
+                       options={['compact', 'regular', 'comfy']}
+                       onChange={(v) => setTweak('density', v)} />
+
+          <TweakSection label="Lockup" />
+          <TweakSelect label="Sub-label" value={t.subBrand} options={SUB_BRANDS}
+                       onChange={(v) => setTweak('subBrand', v)} />
+          <TweakText   label="Custom" value={t.subBrand}
+                       onChange={(v) => setTweak('subBrand', v.toUpperCase())} />
+
+          <TweakSection label="Motion" />
+          <TweakToggle label="Hero glow on hover" value={t.showHeroGlow}
+                       onChange={(v) => setTweak('showHeroGlow', v)} />
+        </TweaksPanel>
+      );
+    }
+
+    ReactDOM.createRoot(document.getElementById('tweaks-root'))
+      .render(<StyleguideTweaks />);
+  </script>
+</body>
+</html>
